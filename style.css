@@ -1,0 +1,441 @@
+
+body{background:linear-gradient(180deg,#F8FAFC 0%,#DCEBFA 100%) fixed;}
+
+/* ===== Design tokens (your palette) ===== */
+:root{
+  --navy:#142B45; --royal:#315B91; --sky:#DCEBFA; --off:#F8FAFC; --white:#fff; --grey:#64748B;
+  --line:#dbe5f1; --radius:16px; --shadow:0 6px 24px rgba(20,43,69,.08); --shadow-h:0 14px 34px rgba(20,43,69,.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:#1e293b;background:var(--white);line-height:1.7}
+h1,h2,.navbar-brand{font-family:'Fraunces',Georgia,serif;color:var(--navy)}
+a{color:var(--royal)} a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+.muted{color:var(--grey)}
+
+/* ===== Navbar ===== */
+#topbar{background:rgba(20,43,69,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+#topbar.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.navbar-brand{font-weight:800;font-size:1.6rem;color:#fff}
+.navbar-brand span{color:#7fb2ea}
+.navbar-brand:hover{color:#fff}
+.navbar-toggler{color:#fff;border-color:rgba(255,255,255,.4)}
+.nav-link{color:#dbe7f5;font-weight:600;font-size:.95rem;position:relative}
+.nav-link::after{content:"";position:absolute;left:.5rem;right:.5rem;bottom:2px;height:2px;background:#7fb2ea;transform:scaleX(0);transition:transform .25s}
+.nav-link:hover,.nav-link.active{color:#fff}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:7rem 0 8rem;color:#fff;
+  background:radial-gradient(circle at 80% 20%,rgba(125,178,234,.35),transparent 45%),linear-gradient(135deg,var(--navy) 0%,#1f4271 55%,var(--royal) 100%);
+  clip-path:ellipse(150% 100% at 50% 0)}
+.hero .container{z-index:2}
+.welcome{text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;font-weight:700;color:#a9cbef;margin-bottom:1rem}
+.hero h1{color:#fff;font-weight:800;text-transform:uppercase;line-height:1.05;font-size:clamp(2.4rem,7vw,5rem);max-width:14ch;margin-bottom:1rem}
+.hl{background:linear-gradient(transparent 62%,rgba(125,178,234,.45) 62%);padding:0 .1em}
+.title{font-family:'Manrope',sans-serif;font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:600;color:var(--sky);margin-bottom:1.25rem}
+.lead-text{max-width:38rem;color:#d3e2f3;font-size:1.08rem;margin-bottom:2rem}
+.shape{position:absolute;z-index:1;pointer-events:none}
+.ring{border:2px solid rgba(220,235,250,.25);border-radius:50%}
+.r1{width:560px;height:560px;right:-120px;top:8%;animation:spin 60s linear infinite}
+.r2{width:340px;height:340px;right:60px;top:26%;border-style:dashed;animation:spin 40s linear infinite reverse}
+.orb{border-radius:50%;filter:blur(2px)}
+.o1{width:220px;height:220px;right:12%;bottom:12%;background:radial-gradient(circle at 30% 30%,rgba(220,235,250,.55),rgba(49,91,145,.1) 70%);animation:float 9s ease-in-out infinite}
+.o2{width:120px;height:120px;left:6%;bottom:18%;background:radial-gradient(circle,rgba(125,178,234,.45),transparent 70%);box-shadow:0 0 60px rgba(125,178,234,.35);animation:float 7s ease-in-out infinite reverse}
+.sq{border:2px solid rgba(220,235,250,.3);border-radius:18px;transform:rotate(25deg)}
+.s1{width:110px;height:110px;right:30%;top:14%;animation:float 11s ease-in-out infinite}
+.s2{width:70px;height:70px;left:44%;bottom:10%;background:rgba(220,235,250,.08)}
+.dots{width:150px;height:150px;left:3%;top:16%;background:radial-gradient(rgba(220,235,250,.4) 2px,transparent 2px) 0 0/22px 22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+
+/* ===== Buttons & social ===== */
+.btn{border-radius:12px;padding:.75rem 1.5rem;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.btn-light-solid{background:#fff;color:var(--navy);border:2px solid #fff}
+.btn-light-solid:hover{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.btn-navy:hover{background:var(--royal);border-color:var(--royal);color:#fff}
+.btn-outline-navy{border:2px solid var(--navy);color:var(--navy);background:transparent}
+.btn-outline-navy:hover{background:var(--navy);color:#fff}
+.btn-sm{padding:.4rem .9rem;font-size:.88rem}
+.btn.disabled{opacity:.5;pointer-events:none}
+.social{display:flex;gap:.75rem}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.4);color:#fff;transition:.2s}
+.social a:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
+
+/* ===== Sections & cards ===== */
+.section{padding:5.5rem 0}
+.section.alt{background:linear-gradient(180deg,var(--off),var(--sky) 220%)}
+.section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin-bottom:2.5rem}
+.section-title::after{content:"";display:block;width:90px;height:4px;margin-top:.7rem;border-radius:2px;background:linear-gradient(90deg,var(--royal) 0 60%,var(--sky) 60%)}
+.card-x{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card-x:hover{transform:translateY(-5px);box-shadow:var(--shadow-h)}
+.card-x h3{color:var(--navy);font-weight:700}
+.card-x i.me-2{color:var(--royal)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chips span{background:var(--sky);color:var(--navy);padding:.4rem .9rem;border-radius:999px;font-size:.9rem;font-weight:600}
+.chips span i{color:var(--royal);margin-right:.45rem}
+.lang{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.5rem;margin-bottom:.6rem}
+.lang span:first-child{font-weight:700;color:var(--navy)}
+
+/* ===== About: decorative CSS art ===== */
+.art{position:relative;aspect-ratio:1;max-width:380px;margin:auto}
+.art-ring{position:absolute;border-radius:50%;inset:0;border:2px dashed var(--royal);opacity:.35;animation:spin 50s linear infinite}
+.art-ring.a2{inset:14%;border-style:solid;border-color:var(--sky);border-width:14px;opacity:1;animation:none}
+.art-core{position:absolute;inset:26%;border-radius:28%;display:grid;place-items:center;font:700 2.4rem 'Fraunces',serif;color:#fff;background:linear-gradient(135deg,var(--navy),var(--royal));box-shadow:0 0 50px rgba(49,91,145,.45);transform:rotate(-8deg)}
+.tag{position:absolute;background:#fff;color:var(--navy);font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.t1{top:6%;left:10%}.t2{top:18%;right:0}.t3{bottom:8%;right:8%}.t4{bottom:20%;left:-2%}
+
+/* ===== Timeline ===== */
+.timeline{position:relative;padding-left:2.25rem;max-width:860px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:2px;background:linear-gradient(var(--royal),var(--sky))}
+.t-item{position:relative;margin-bottom:1.5rem}
+.t-item::before{content:"";position:absolute;left:-2.25rem;top:1.6rem;width:19px;height:19px;border-radius:50%;background:#fff;border:5px solid var(--royal);box-shadow:0 0 0 4px var(--sky)}
+.org{color:var(--royal);font-weight:700;margin-bottom:.5rem}
+.card-x ul{margin:0;padding-left:1.1rem;color:var(--grey)}
+
+/* ===== Projects & certificates (CSS cover panel, no images) ===== */
+.cover{height:130px;border-radius:12px;margin-bottom:1rem;position:relative;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.9);font-weight:700;background:linear-gradient(135deg,var(--navy),var(--royal))}
+.cover::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-40px;top:-50px;background:rgba(220,235,250,.18)}
+.cover::after{content:"";position:absolute;width:80px;height:80px;border-radius:18px;left:-20px;bottom:-25px;border:2px solid rgba(220,235,250,.35);transform:rotate(20deg)}
+.cover i{font-size:1.8rem;position:relative;z-index:1}
+.tech{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 1rem}
+.tech span{border:1px solid var(--line);border-radius:6px;padding:.1rem .55rem;font-size:.8rem;color:var(--royal);font-weight:600}
+
+/* ========== CERTIFICATIONS SECTION ========== */
+
+.certificates {
+    padding: 90px 8%;
+    background: #f8f9fc;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.section-heading h2 span {
+    color: #6c63ff;
+}
+
+.section-heading p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 45px;
+}
+
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.certificate-card {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.certificate-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.certificate-card h3 {
+    font-size: 20px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.certificate-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.certificate-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #eeedff;
+    color: #6c63ff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========== PROJECTS SECTION ========== */
+
+.projects {
+    padding: 90px 8%;
+    background: #f8f9fc;
+    text-align: center;
+}
+
+.projects h2 {
+    font-size: 36px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.projects h2 span {
+    color: #6c63ff;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 45px auto 0;
+}
+
+/* Project Card */
+
+.project-card {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    border: 1px solid #eaeaea;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(108, 99, 255, 0.15);
+    border-color: #6c63ff;
+}
+
+/* Project Icon */
+
+.project-icon {
+    width: 65px;
+    height: 65px;
+    background: #eeedff;
+    color: #6c63ff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Project Title */
+
+.project-card h3 {
+    font-size: 22px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+/* Project Description */
+
+.project-card p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* Technologies */
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.project-tech span {
+    background: #f0efff;
+    color: #6c63ff;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* GitHub Link */
+
+.github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #6c63ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.github-link:hover {
+    color: #4b43c7;
+    gap: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .projects {
+        padding: 70px 5%;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        padding: 30px 25px;
+    }
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .certificate-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .certificate-container {
+        grid-template-columns: 1fr;
+    }
+
+    .certificates {
+        padding: 60px 5%;
+    }
+}
+
+/* ===== Form ===== */
+.form-control{border-radius:10px;border-color:var(--line);padding:.7rem .9rem}
+.form-control:focus{border-color:var(--royal);box-shadow:0 0 0 .2rem rgba(49,91,145,.2)}
+#formStatus.ok{color:#17803d}#formStatus.err{color:#b42318}
+
+/* ===== Footer ===== */
+.footer{background:var(--navy);color:#cfd9ea;padding:1.5rem 0}
+.footer .social a{width:38px;height:38px}
+
+/* ===== Reveal (cards) & reduced motion ===== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:991px){.hero{padding-top:6.5rem}.r1{right:-260px}.navbar-collapse{padding:.75rem 0}}
+
+/* ===== Background (aik line) ===== */
+body{background:linear-gradient(180deg,#F8FAFC 0%,#DCEBFA 100%) fixed;}
+
+/* ===== Projects & Certificates: palette match ===== */
+.certificates,.projects{background:transparent}
+.section-heading h2,.projects h2{color:var(--navy);font-weight:700}
+.section-heading h2 span,.projects h2 span{color:var(--royal)}
+.section-heading p,.projects-heading p{color:var(--grey)}
+.projects-heading p{margin-bottom:0}
+
+.certificate-card,.project-card{border:1px solid var(--line);box-shadow:var(--shadow)}
+.certificate-card:hover{box-shadow:var(--shadow-h)}
+.project-card:hover{box-shadow:var(--shadow-h);border-color:var(--royal)}
+.certificate-card h3,.project-card h3{color:var(--navy)}
+.certificate-card p,.project-card p{color:var(--grey)}
+
+.certificate-tag,.project-tech span{background:var(--sky);color:var(--navy)}
+.project-icon{background:var(--sky);color:var(--royal)}
+.github-link{color:var(--royal)}
+.github-link:hover{color:var(--navy)}
+
+/* ===== Lower sections: attractive backgrounds ===== */
+body{background:linear-gradient(180deg,#F8FAFC 0%,#DCEBFA 45%,#C6DCF4 100%) fixed;}
+
+/* normal sections: halka transparent, body gradient nazar aayega */
+.section{background:transparent;position:relative;overflow:hidden}
+
+/* alt sections: navy-blue soft gradient */
+.section.alt{background:linear-gradient(135deg,rgba(49,91,145,.14) 0%,rgba(220,235,250,.7) 100%)}
+
+/* decorative circles (images ke baghair) */
+.section::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-110px;top:-90px;background:radial-gradient(circle,rgba(49,91,145,.18),transparent 70%);pointer-events:none}
+.section.alt::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;left:-80px;bottom:-70px;border:2px dashed rgba(49,91,145,.25);pointer-events:none}
+.section>.container{position:relative;z-index:1}
+
+/* Projects & Certificates bhi same style mein */
+.projects,.certificates{background:linear-gradient(135deg,rgba(49,91,145,.12),rgba(220,235,250,.75));position:relative;overflow:hidden}
+
+/* cards: white ki jagah glass look + blue border */
+.card-x,.project-card,.certificate-card{background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border:1px solid rgba(49,91,145,.18);border-top:4px solid var(--royal)}
+
+/* footer ke upar navy gradient */
+.footer{background:linear-gradient(135deg,var(--navy),#1f4271)}
+
+/* ===== NEW BACKGROUND SYSTEM (sab se neeche paste karo) ===== */
+
+/* 1) Light sections: off-white + soft blue glow + dot pattern */
+body{
+  background:
+    radial-gradient(circle at 10% 15%,rgba(49,91,145,.14),transparent 40%),
+    radial-gradient(circle at 90% 60%,rgba(125,178,234,.22),transparent 45%),
+    radial-gradient(rgba(49,91,145,.14) 1.5px,transparent 1.5px) 0 0/26px 26px,
+    #F8FAFC;
+  background-attachment:fixed;
+}
+.section,.projects,.certificates{background:transparent}
+
+/* 2) Dark sections (Skills, Education, Contact): navy gradient */
+.section.alt{
+  background:
+    radial-gradient(circle at 85% 10%,rgba(125,178,234,.25),transparent 40%),
+    linear-gradient(135deg,#142B45 0%,#1f4271 60%,#315B91 100%);
+  color:#d3e2f3;
+}
+.section.alt .section-title{color:#fff}
+.section.alt .section-title::after{background:linear-gradient(90deg,#7fb2ea 0 60%,rgba(255,255,255,.35) 60%)}
+.section.alt::before{background:radial-gradient(circle,rgba(125,178,234,.25),transparent 70%)}
+.section.alt::after{border-color:rgba(220,235,250,.3)}
+.section.alt .form-label{color:#fff}
+.section.alt a{color:var(--royal)}
+
+/* 3) Projects & Certificates: light section, heading left-style match */
+.projects,.certificates{background:transparent}
+
+/* 4) Cards: solid white, clear shadow, blue top border */
+.card-x,.project-card,.certificate-card{
+  background:#fff;backdrop-filter:none;
+  border:1px solid var(--line);border-top:4px solid var(--royal);
+  box-shadow:0 10px 30px rgba(20,43,69,.12);
+}
+.section.alt .card-x{box-shadow:0 14px 34px rgba(0,0,0,.28);border-color:transparent;border-top:4px solid #7fb2ea}
+
+/* 5) Footer */
+.footer{background:#0e2036}
+
+/* Dark section ke white cards ke andar text dark rakho */
+.section.alt .card-x,
+.section.alt .card-x p{color:#1e293b}
+.section.alt .card-x a{color:var(--royal)}
+.section.alt .card-x h3{color:var(--navy)}
+.section.alt .card-x ul{color:var(--grey)}
+
+/* Contact form: labels aur text dobara dark */
+.section.alt .form-label{color:var(--navy);font-weight:600}
+.section.alt .form-control{color:#1e293b;background:#fff}
+.section.alt .form-control::placeholder{color:var(--grey)}
+.section.alt .invalid-feedback{color:#b42318}
+#formStatus{color:var(--navy)}
+#formStatus.ok{color:#17803d}
+#formStatus.err{color:#b42318}
